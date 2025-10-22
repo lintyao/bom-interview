@@ -1,0 +1,268 @@
+================================================================================
+  BOM INTERVIEW REPOSITORY - AGENT HANDOFF SUMMARY
+================================================================================
+
+PROJECT: Backend Developer Interview Exercise
+PURPOSE: BOM Design Change Management System with Legacy (bad) and Refactor (good) branches
+STATUS: ~50% Complete (Infrastructure ready, .NET code not started)
+
+================================================================================
+WHAT TO DO NEXT
+================================================================================
+
+cd /Users/dustinul6/wdmis-projects/bom-interview
+
+Then tell the new agent:
+
+"Please complete the BOM interview repository. Start by reading
+README_FOR_NEXT_AGENT.md, then follow the instructions in QUICK_START.md.
+All context, requirements, and code templates are in the documentation files."
+
+================================================================================
+KEY FILES FOR NEW AGENT
+================================================================================
+
+START HERE:
+  ✅ README_FOR_NEXT_AGENT.md  - Overview & guide to other docs
+  ✅ QUICK_START.md            - Immediate next steps (read first!)
+  ✅ HANDOFF.md                - Complete context & requirements
+
+IMPLEMENTATION HELP:
+  ✅ CODE_TEMPLATES.md         - Copy-paste code templates
+  ✅ STATUS.md                 - What's done, what's not
+  ✅ TODO.md                   - Task checklist
+
+================================================================================
+WHAT'S COMPLETED
+================================================================================
+
+✅ Git repository initialized (main branch)
+✅ Directory structure created
+✅ Docker Compose configuration
+✅ Complete database schema (5 tables)
+✅ Legacy SQL anti-patterns (view + 2 functions + 1 stored proc)
+✅ Seed data (1 mold, 3 parts, 2 release orders)
+✅ Shell scripts (5 scripts: wait, migrate, seed, reset, run-all)
+✅ .gitignore
+✅ Complete documentation (6 handoff files)
+
+================================================================================
+WHAT'S NOT DONE
+================================================================================
+
+❌ .NET projects (blocked by directory nesting issue)
+❌ Legacy C# code (BomRepository god class)
+❌ Legacy API endpoints (4 endpoints)
+❌ Smoke tests (2 tests proving smells)
+❌ User-facing README
+❌ Walkthrough guide (smell demonstrations)
+❌ Scorecard (interviewer evaluation rubric)
+❌ Scripts not executable yet (need chmod +x)
+❌ Refactor branch (not started)
+❌ Clean architecture implementation
+❌ Comprehensive tests
+
+================================================================================
+CURRENT BLOCKER
+================================================================================
+
+Directory nesting issue in src/:
+  - Projects were created in wrong nested paths
+  - Solution: Delete src/ and recreate (see QUICK_START.md)
+
+================================================================================
+TECH STACK
+================================================================================
+
+- .NET 8
+- Dapper (data access)
+- SQL Server 2022 (Docker)
+- xUnit (testing)
+- Minimal APIs
+
+Connection String:
+  Server=localhost,1433;
+  Database=BomInterview;
+  User Id=sa;
+  Password=Interview@2024!
+
+================================================================================
+PROJECT GOALS
+================================================================================
+
+Create two implementations:
+  1. Main branch (LEGACY/BAD):
+     - God repository anti-pattern
+     - Business logic in SQL (view, functions, stored proc)
+     - Anemic domain (DTOs only)
+     - Poor testability
+     - Mixed concerns
+
+  2. Refactor branch (CLEAN/GOOD):
+     - Domain/Application/Infrastructure layers
+     - Rich domain model
+     - CQRS separation
+     - Comprehensive tests
+     - DDD principles
+
+Candidate starts on main branch, refactors toward clean architecture
+without seeing the refactor branch.
+
+================================================================================
+DOMAIN MODEL (Brief)
+================================================================================
+
+Mold
+  └── MoldParts (version-controlled, append-only)
+        - SystemVersion (strictly increasing, system-controlled)
+        - CustomerVersion (user text)
+        - RawSpec ("20*40.5*30" or "D20*40L")
+        - Spec (parsed: IsCylinder, OrderedDimension[])
+
+ReleaseOrders (audit trail for all BOM changes)
+  └── ReleaseOrderItems (Create | Update | Delete actions)
+
+Business Rules:
+  - All changes via ReleaseOrders
+  - SystemVersion auto-increments
+  - Updates create new version rows
+  - Deletes are soft (IsDeleted flag)
+  - Spec parsing: box vs cylinder detection
+
+See HANDOFF.md for complete domain model & business rules.
+
+================================================================================
+ESTIMATED TIME TO COMPLETE
+================================================================================
+
+For experienced .NET developer:
+  - Fix directory structure: 5 min
+  - Implement legacy code: 45-60 min
+  - Test & docs: 30-45 min
+  - Refactor branch: 60-90 min
+  - Total: 2.5-3 hours
+
+================================================================================
+FILES CREATED (13 total)
+================================================================================
+
+Documentation (6):
+  ✅ README_FOR_NEXT_AGENT.md
+  ✅ QUICK_START.md
+  ✅ HANDOFF.md
+  ✅ CODE_TEMPLATES.md
+  ✅ STATUS.md
+  ✅ TODO.md
+
+Database (4):
+  ✅ db/init/001_schema.sql
+  ✅ db/init/002_legacy_artifacts.sql
+  ✅ db/init/003_seed.sql
+  ✅ db/teardown/drop_all.sql
+
+Infrastructure (3):
+  ✅ docker-compose.yml
+  ✅ .gitignore
+  ✅ scripts/ (5 shell scripts)
+
+================================================================================
+NEXT AGENT INSTRUCTIONS
+================================================================================
+
+1. cd /Users/dustinul6/wdmis-projects/bom-interview
+
+2. Read files in this order:
+   a. README_FOR_NEXT_AGENT.md (overview)
+   b. QUICK_START.md (immediate actions)
+   c. HANDOFF.md (full context)
+   d. CODE_TEMPLATES.md (implementation)
+
+3. Fix directory structure:
+   - Delete src/
+   - Recreate projects properly (see QUICK_START.md)
+
+4. Implement legacy code:
+   - Copy templates from CODE_TEMPLATES.md
+   - Add NuGet packages
+   - Test with Docker
+
+5. Create documentation:
+   - README.md
+   - walkthrough.md
+   - scorecard.md
+
+6. Test end-to-end:
+   - ./scripts/run-all.sh
+   - Run API
+   - Run tests
+
+7. Commit main branch
+
+8. Create & implement refactor branch:
+   - Domain layer (rich models)
+   - Application layer (use cases)
+   - Infrastructure layer (Dapper repos)
+   - Tests (unit + integration)
+
+9. Commit refactor branch
+
+10. Verify candidate cannot see refactor branch
+
+================================================================================
+KEY ANTI-PATTERNS (Main Branch)
+================================================================================
+
+1. Business logic in database (vw_CurrentMoldParts view)
+2. Parsing logic in DB functions (fn_ParseSpec_*)
+3. Mutations in stored proc with cursor (usp_ApplyReleaseOrder)
+4. God repository (BomRepository with 4 mixed concerns)
+5. Duplicated logic (ParseSpec in C# and SQL - drift risk!)
+6. Audit bypass (QuickBumpVersion without ReleaseOrder)
+7. Anemic domain (DTOs only, no rich model)
+8. No CQRS (commands & queries mixed)
+9. Poor testability (requires DB for everything)
+10. Tight coupling (IDbConnection in DI)
+
+All intentional for educational purposes!
+
+================================================================================
+INTERVIEW FLOW
+================================================================================
+
+1. Candidate reviews main branch (15 min)
+2. Identifies smells with specificity (10-15 min)
+3. Designs target architecture (whiteboard) (15-20 min)
+4. Hands-on refactor (extracts domain) (25-30 min)
+5. Writes tests (domain + use cases) (10-15 min)
+
+Total: 75-95 minutes
+
+================================================================================
+SUCCESS CRITERIA
+================================================================================
+
+✅ Docker starts SQL Server
+✅ Migrations & seed data work
+✅ Legacy API responds to requests
+✅ Smoke tests demonstrate smells
+✅ Main branch committed
+✅ Refactor branch completed with clean architecture
+✅ All tests pass (both branches)
+✅ Documentation complete (README, walkthrough, scorecard)
+✅ Candidate cannot peek at refactor branch
+
+================================================================================
+CONTACT INFO
+================================================================================
+
+Previous Agent: Claude (Sonnet 4.5)
+Handoff Date: 2025-10-22
+Repository: /Users/dustinul6/wdmis-projects/bom-interview
+
+================================================================================
+
+END OF HANDOFF SUMMARY
+
+Start by reading: README_FOR_NEXT_AGENT.md
+
+================================================================================
